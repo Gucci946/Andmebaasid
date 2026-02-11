@@ -157,7 +157,7 @@ EXEC otsing1tahte 'A';
 
 --procedure mis uuendab UPDATE brandinimi id ja järgi
 CREATE PROCEDURE uuendabBrand
-@id int
+@id int,
 @uus_brandNimi varchar(30)
 AS
 BEGIN
@@ -167,4 +167,45 @@ WHERE brand_id=@id;
 select * from brands;
 END;
 --kutse
-EXEC uuendaBrand 1, 'uusAudi';
+EXEC uuendabBrand 1, 'uusAudi';
+
+--
+
+--Iseseisvalt:
+--tabel Categoryes - loo protseduurid, millega saab lisada, uuendab, kustutada
+
+CREATE PROCEDURE lisaCategori
+@categoriNimi varchar(30)
+as
+begin
+select * from categories;
+insert into categories(category_name) values (@categoriNimi);
+select * from categories;
+end;
+EXEC lisaCategori 'kindad'
+--protseduri mis kustuta from categories
+CREATE PROCEDURE kustutaCategori
+@id int
+AS
+BEGIN
+SELECT * FROM categories;
+DELETE FROM categories where category_id=@id;
+SELECT * FROM categories;
+END;
+--KUTSE
+EXEC kustutaCategori 3;
+EXEC kustutaCategori @id=3;
+
+--procedure mis uuendab UPDATE brandinimi id järgi
+CREATE PROCEDURE uuendaCategory
+@id int,
+@uus_categorydNimi varchar(30)
+as
+begin
+select * from categories;
+update categories set category_name=@uus_categorydNimi
+WHERE category_id=@id;
+select * from categories;
+end;
+--kutse
+EXEC uuendaCategory 8, 'uusAudi'
