@@ -1,0 +1,109 @@
+create database selectZymak;
+use selectZymak;
+
+create table telefon (
+	telefoonID INT,
+	tootja VARCHAR(50),
+	telefoonMudel VARCHAR(50),
+	hind VARCHAR(50),
+	v_aasta VARCHAR(50),
+	oSystem VARCHAR(50)
+);
+Select * from telefon;
+
+ALTER TABLE telefon ALTER COLUMN oSystem varchar(30);
+
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (1, 'vivo', 'vivo NEX 3S 5G', 2.99, 2020, 'Android 10, Funtouch 10.0');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (2, 'Motorola', 'Motorola A780', 1.99, 2004, 'Linux');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (3, 'Lava', 'Lava A67', 19.99, 2016, 'Android 5.1');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (4, 'Sony', 'Sony Xperia E1 II', 5.99, 0, 'Android 4.4.4, Timescape UI');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (5, 'Samsung', 'Samsung J600', 3.99, 2007, 'Feature phone');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (6, 'verykool', 'verykool s505', 59.99, 2014, 'Android 4.2');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (7, 'Pantech', 'Pantech PG-3600V', 59.99, 2006, 'Feature phone');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (8, 'BLU', 'BLU Dash 4.5 (2016)', 129.99, 2016, 'Android 5.1');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (9, 'Meizu', 'Meizu 16T', 5.99, 2019, 'Android 9.0, Flyme 8');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (10, 'Nokia', 'Nokia 1600', 4.19, 2005, 'Feature phone');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (11, 'Celkon', 'Celkon C347', 59.99, 2011, 'Feature phone');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (12, 'ZTE', 'ZTE nubia Z5', 2.99, 2012, 'Android 4.1.1');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (13, 'Ericsson', 'Ericsson A3618', 2.79, 2001, 'Feature phone');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (14, 'LG', 'LG Optimus L9 P769', 99.99, 2012, 'Android 4.0.4');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (15, 'TCL', 'TCL Plex', 19.99, 2019, 'Android 9.0, up to Android 10');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (16, 'Samsung', 'Samsung Galaxy Pop SHV-E220', 15.99, 2013, 'Android 4.1.2, TouchWiz UI 5');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (17, 'Micromax', 'Micromax A63 Canvas Fun', 4.99, 2013, 'Android 4.2.2');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (18, 'Xiaomi', 'Xiaomi Poco M2 Pro', 2.99, 2020, 'Android 10, MIUI 12');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (19, 'vivo', 'vivo X30 Pro', 3.99, 2019, 'Android 9.0, Funtouch 10.0');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (20, 'Energizer', 'Energizer Energy 400 LTE', 29.99, 2017, 'Android 6.0');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (21, 'LG', 'LG P7200', 129.99, 2005, 'Feature phone');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (22, 'BLU', 'BLU Dash JR', 3.49, 2013, 'Android 2.3');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (23, 'Lenovo', 'Lenovo A660', 39, 0, 'Android 4.0.4');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (24, 'Huawei', 'Huawei P10', 8.99, 2017, 'Android 7.0, up to Android 9.0, EMUI 9.1');
+insert into telefon (telefoonID, tootja, telefoonMudel, hind, v_aasta, oSystem) values (25, 'Samsung', 'Samsung Galaxy S20 FE 5G', 25.99, 2020, 'Android 10, up to Android 11, One UI 3.1');
+
+--Select kuvab ainult 2 veergu tabelist
+SELECT tootja, telefoonMudel AS mudel FROM telefon;
+--sorteerimine
+--ASC kasvavas järjekorras
+SELECT tootja, telefoonMudel AS mudel, hind
+FROM telefon
+ORDER BY hind;
+--DESC kahanevas järjekorras
+SELECT tootja, telefoonMudel AS mudel, hind
+FROM telefon
+ORDER BY hind DESC;
+
+--võrdlemine >, <, =, >=, <=
+SELECT telefoonMudel, hind
+FROM telefon
+WHERE hind >35 --leiab mudelid hinnaga suurem kui 25
+ORDER by hind;
+--leia muudelid vahemikus 10-25 euro
+SELECT telefoonMudel, hind
+FROM telefon
+WHERE hind BETWEEN 10 and 25
+ORDER by hind;
+--sam päring ilma between
+SELECT telefoonMudel
+FROM telefon
+WHERE hind <=10 AND hind<=25
+ORDER by hind;
+
+--distinct ?! näitab ainult üks kordus 
+SELECT DISTINCT oSystem FROM telefon;
+
+--võrdlemine tekstiga LIKE
+SELECT tootja, telefoonMudel
+FROM telefon
+WHERE tootja LIKE 'Sony';
+--IN kuvab vastavus loetelus - соответствие перечислению 
+SELECT tootja, telefoonMudel
+FROM telefon
+WHERE tootja IN ('Sony', 'Samsung', 'Apple');
+
+--sama päring ilma IN
+SELECT tootja, telefoonMudel
+FROM telefon
+WHERE tootja LIKE 'Sony' OR tootja LIKE 'Samsung' OR tootja LIKE  'Apple';
+
+--leia mudelid mis algavad S tähega
+--% tähendab üks köik kui palju sümboolit
+SELECT tootja, telefoonMudel
+FROM telefon
+WHERE telefoonMudel LIKE 'S%';
+--sisaldab s täht '%s%'
+
+--agregaat-funktsioonid: AVG, MAX, MIN, SUM, COUNT
+--keskmine väljastamise aasta 
+SELECT AVG(v_aasta) AS 'keskmine Aasta'
+FROM telefon;
+--telefonide üldkogus
+SELECT Count(*) AS 'üldKogus'
+FROM telefon;
+--keeruline variant funktsiooniga
+--telefonide üldkogus iga tootja kohta
+SELECT tootja, Count(*) AS 'üldKogus'
+FROM telefon
+GROUP by tootja;
+--top 6
+SELECT TOP 6 tootja, hind
+FROM telefon 
+ORDER by tootja DESC 
